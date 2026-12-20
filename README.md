@@ -1,14 +1,16 @@
 # Project Delivery Automation Hub
 
-A local-first, synthetic PMO portfolio project: six n8n workflows coordinate project-health monitoring, escalation, stakeholder reporting, notification routing, weekly summaries and Power BI-ready history.
+Project teams spend too much time reconciling status updates and chasing the same exceptions across tools. I built this local-first automation hub to make those routines reliable: six n8n workflows monitor project health, route escalations, prepare stakeholder reports, deliver weekly summaries and export analytics history.
 
-**Portfolio disclosure:** every project, task, risk, milestone, budget, dependency and stakeholder is synthetic. This project has not been deployed for a real employer or client. No business savings or delivery improvements are claimed.
+**Ownership:** Sreejith Sivakumar | PMO operating model, workflow orchestration, scoring rules, persistence, exception handling and validation.
+
+**Evaluation data:** The included project, task, risk, milestone, budget, dependency and stakeholder records are synthetic. Workflow verification was completed locally; business impact and live integrations require environment-specific measurement and acceptance testing.
 
 **Validation status:** business logic and the local HTTP service were tested successfully, with 54 automated Python tests passing. All six workflow JSON exports passed static validation and were imported and manually executed successfully in a local n8n + Docker environment. GitHub Actions CI also passes on the published repository. Live SMTP/Slack delivery and the optional Ollama integration remain disabled by default and require separate credentials and acceptance testing. See [test evidence](docs/test-results.md) and [final audit](docs/final-audit.md).
 
 ## Business problem and solution
 
-Project updates are often spread across task lists, risk registers and budget sheets. Reviewing them manually can hide late milestones or critical dependencies behind an otherwise positive status. This demonstration applies transparent rules to a ten-project portfolio and produces traceable exceptions, reports and historical data.
+Project updates are often spread across task lists, risk registers and budget sheets. Reviewing them manually can hide late milestones or critical dependencies behind an otherwise positive status. The workflow applies transparent rules to a ten-project sample portfolio and produces traceable exceptions, reports and historical data.
 
 n8n handles schedules, stage invocation, notification branches and integration credentials. A dependency-free Python service handles validation and PMO rules; SQLite provides transactions, history, issue episodes and a durable notification outbox. **Scoring is implemented in Python, not inside n8n Code nodes.** This deliberate companion-service design makes state and retries testable without depending on n8n's internal database or static workflow data.
 
@@ -84,7 +86,7 @@ data/             Current synthetic CSVs and baseline/ fixture
 service/          Validated PMO rules, SQLite state and HTTP endpoints
 scripts/          Data/export generators, demo runner and checks
 tests/            Executable rules, persistence and HTTP tests
-docs/             Setup, architecture, security, tests and portfolio copy
+docs/             Setup, architecture, security and verification
 diagrams/         Mermaid architecture and delivery-state diagrams
 examples/         Outputs produced by the service demo
 .github/workflows/ GitHub Actions CI validation
@@ -114,7 +116,7 @@ The demo date is deliberately frozen at **2026-09-23** so overdue conditions rem
 
 The current synthetic day produces **3 Healthy, 2 At Risk and 5 Critical** projects. River Recovery improves and Beacon Platform Refresh deteriorates compared with the computed baseline. The analytics example contains **20 rows across two dates**.
 
-Diagrams are source-controlled Mermaid in `diagrams/` and rendered inline in these docs. No screenshots are fabricated. After local verification, capture the six canvases and an execution result; omit credentials and recipient details before publishing.
+Diagrams are source-controlled Mermaid in `diagrams/` and rendered inline in these docs. The screenshots below show the local workflow configuration and execution evidence. Credentials and recipient details are excluded.
 
 ## Visual walkthrough
 
