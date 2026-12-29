@@ -1,5 +1,7 @@
 # Project Delivery Automation Hub
 
+![Project overview: Project Delivery Automation Hub](assets/project-banner.svg)
+
 Project teams spend too much time reconciling status updates and chasing the same exceptions across tools. I built this local-first automation hub to make those routines reliable: six n8n workflows monitor project health, route escalations, prepare stakeholder reports, deliver weekly summaries and export analytics history.
 
 **Ownership:** Sreejith Sivakumar | PMO operating model, workflow orchestration, scoring rules, persistence, exception handling and validation.
